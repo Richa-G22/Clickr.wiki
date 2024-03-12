@@ -1,53 +1,78 @@
-API Documentation
-USER AUTHENTICATION/AUTHORIZATION
+# API Documentation
+## USER AUTHENTICATION/AUTHORIZATION
+
 Sign Up - app.route('/', methods="POST')
 
 Login - app.route('/') Invalid Credentials: Error message: "Access Denied" Status Code: 403
 
 Delete - app.route('/', methods="DELETE')
 
-Photos-
-Users should be able to view all posted photos.
+
+## Photos-
+* Users should be able to view all posted photos.
 app.route('/')
 
-Get photos for the current user
+* Get details of a photo by id.
+app.route('/<int:id>')
+
+* Get photos for the logged in user.
 app.route('/current')
 
-Users should be able to create new posts.
-app.route('/', methods=["GET","POST"])
+* Users should be able to create new photo.
+app.route('/new/<int:user_id)', methods=["POST"])
 
-Users should be able to update their posts.
-app.route('/photos/int:photoId', methods=["GET","PUT"])
+* Users should be able to update their photos.
+app.route('/update/<int:id>', methods=["PUT"])
 
-Users should be able to delete their posts.
-app.route('/photos/int:photoId', methods=["DELETE'])
+* Users should be able to delete a photo by id.
+app.route('/<int:id>', methods=["DELETE'])
 
-Albums-
-Users should be able to create new albums.
-app.route('/', methods=["GET","POST"])
 
-Users should be able to update their albums.
-app.route('/albums/int:albumId', methods=["GET","PUT"])
 
-Users should be able to delete their albums.
-app.route('/albums/int:albumId', methods=["DELETE'])
+## Albums-
+* Logged in user should be able to view all albums.
+app.route('/all')
 
-Comments-
-Users should be able to view all comments on a Photo.
-app.route('/comments')
+* Logged in user should be able to view details of all the photos present in an album by using album id.
+app.route('/<int:id>')
 
-Users should be able to create new comments on a photo.
-app.route('/photos/int:photoId/comments', methods=["GET","POST"])
+* Logged in users should be able to create new albums.
+app.route("/new", methods=["GET","POST"])
 
-Users should be able to update their comments on a photo.
-app.route('/comments/int:commentId', methods=["GET","PUT"])
+* Logged in users should be able to update an album by id.
+app.route('/update/<int:id>', methods=['GET','PUT'])
 
-Users should be able to delete their comment from a photo.
-app.route('/comments/int:commentId', methods=["DELETE"])
+* Logged in users should be able to delete a photo from an album using photo id and album id.
+app.route('/delete/<int:albumId>/<int:photoId>', methods=['GET','DELETE'])
 
-Favorites-
-Users should be able to see all photos they favorited.
-app.route('/int:userId/favorites')
+* Logged in user should be able to add a photo to an album.
+app.route('/add/<int:albumId>/<int:photoId>', methods=['GET','POST'])
 
-Users should be able to favorite multiple photos.
-Users should be able to unfavorite photos.
+* Logged in user should be able to delete an album by id.
+app.route('/delete/<int:id>', methods=['GET','DELETE'])
+
+
+
+## Comments-
+* Users should be able to view all comments on a Photo.
+app.route("/<int:photoId>", methods=["GET"])
+
+* Logged in user should be able to create new comments on a photo.
+app.route("/<int:photoId>/postComments", methods=["POST"])
+
+* Logged in user should be able to update their comments on a photo.
+app.route("/update/<int:id>", methods=["PUT"])
+
+* Logged in user should be able to delete their comment from a photo.
+app.route("/delete/<int:id>", methods=["DELETE"])
+
+
+## Favorites-
+* Get all favorite photos for the logged in User.
+app.route('/all')
+
+* Logged in user should be able to favorite a photo.
+app.route('/<int:id>', methods=["POST"])
+
+* Logged in user should be able to unfavorite a photo.
+app.route('/<int:id>', methods=["DELETE"])
