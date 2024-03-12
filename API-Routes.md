@@ -10,9 +10,11 @@ Delete - app.route('/', methods="DELETE')
 
 ## Photos-
 * Users should be able to view all posted photos.
+
 app.route('/')
 
 * Get details of a photo by id.
+
 app.route('/<int:id>')
 
 * Get photos for the logged in user.
